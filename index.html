@@ -1,0 +1,214 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=referrer content=no-referrer>
+<meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://commons.wikimedia.org; img-src https://upload.wikimedia.org https://thumb.wikimedia.org">
+<title>PULSE · Travel weather</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:#152743;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,main,footer{width:min(1160px,94%);margin:auto}header,.row,form,nav,.brand{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between;flex-wrap:wrap}header{padding:19px 0}.brand{font-size:23px;font-weight:850;letter-spacing:2px}button,input,select{font:inherit;color:inherit}a{color:#2256b4}button,.btn{display:inline-block;border:1px solid #dae2eb;background:white;font-size:14px;padding:10px 14px;font-weight:550;border-radius:10px;text-decoration:none;cursor:pointer}button:hover,.btn:hover{background:#e7f0ff}input,select{min-width:0;padding:12px;border:1px solid #d9e0eb;border-radius:10px;background:#fff}form input{flex:1}form{flex:1}#search{background:white;border:1px solid #dde3ec;padding:6px;border-radius:15px;max-width:660px}#search input{border:none;padding:7px 12px}button.primary,.btn.primary{background:#244dd3;color:white;border-color:transparent}.primary:hover{background:#1d3da6}h1,h2,p,h3{margin:0}h1{font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.055em;font-weight:600}h2{font-size:21px;letter-spacing:-.6px}p,small{color:#5b6c83}small{font-size:13px}.caps,label{letter-spacing:1.25px;text-transform:uppercase;font:600 11px/1.4 ui-monospace,monospace}.hero{isolation:isolate;position:relative;border-radius:24px;overflow:hidden;min-height:326px;background:linear-gradient(120deg,#14335d,#548ac9 54%,#ffc287);color:white;display:flex;justify-content:space-between;align-items:flex-end;padding:36px;gap:20px}#photo,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.shade{z-index:-1;background:linear-gradient(0deg,#071427e8,transparent 92%),linear-gradient(90deg,#0a1c3640,transparent)}#region{margin:0 0 10px}#temp{font-size:52px;font-weight:500;line-height:1.1;letter-spacing:-2px}#credit{position:absolute;right:16px;top:15px;color:white;background:#08172eba;padding:5px 9px;border-radius:7px;font-size:11px;text-decoration:none;max-width:70%}#now{margin:10px 0 0;color:white}#summary{max-width:540px;font-size:17px;color:white;margin-top:14px}#weatherIcon{font-size:52px}#places{display:flex;gap:8px;overflow:auto;padding:0 0 16px}#places button{white-space:nowrap;padding:6px 12px;font-weight:450;border-radius:20px;background:transparent}#places button:hover{background:white}#choices{margin-bottom:12px}#choices:empty{display:none}.grid{margin-top:16px;display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}.card,dialog{background:white;border-radius:20px;padding:22px;border:1px solid #e1e6ed;min-width:0;color:inherit}dialog{width:min(550px,96%);max-height:88vh}dialog::backdrop{background:#0d214aa6}#days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:17px 0}#days button{padding:10px 2px;border:1px solid transparent;font-size:13px;display:grid;justify-items:center;gap:6px;background:#f7f9fc}#days button.active{border-color:#7693f6;background:#ebf0ff;color:#173dba}.rain{color:#2261ae;font-size:12px}.icon{font-size:29px;line-height:1.3;display:inline-block;animation:bob 4s ease-in-out infinite}#days button:nth-child(even) .icon{animation-delay:-2s}@keyframes bob{50%{transform:translateY(-3px)}}.pick{background:#e8f5ef;border-radius:15px;padding:18px;color:#135442}.pick h3{font-size:26px;letter-spacing:-1px;margin:7px 0}.pick p{color:#265449}.pick.caution{background:#fff2dd;color:#834e1e}.pick.caution p{color:inherit}#hours{display:flex;height:74px;gap:5px;align-items:end;margin:12px 0 8px}#hours button{flex:1;border:0;border-radius:7px 7px 0 0;padding:0;background:#cad5df;min-width:0}#hours .good{background:#159676}#hours button:hover{background:#5178be}#hourNote{display:block;min-height:38px}.mt{margin-top:16px}.muted{font-size:13px;color:#687991}#route{margin:16px 0 9px}#route input{width:50%}#flight{margin-top:14px;padding:14px;border-radius:13px;background:linear-gradient(140deg,#172e64,#3455a2);color:white;overflow-wrap:anywhere}#flight svg{display:block;width:100%;height:95px}#flight small{color:#e4edff}#flight a{color:white}#routeEnd,#routeStart{max-width:45%;font-weight:600}#nearby p{margin:10px 0 16px}.flag{font-size:11px;background:#edf1f5;color:#5e6b80;border-radius:8px;padding:6px 9px}footer{padding:20px 0 36px;font-size:12px;color:#576981}footer p{margin:8px 0}label{display:block;margin:14px 0 5px}dialog select{width:100%}dialog p{margin:12px 0}#alert{margin:8px 0;color:#ab4515}#alert:empty{display:none}.compact{font-size:12px;padding:7px 10px}.row input{max-width:100%}.link{color:#244dd3;border:none;padding:5px;background:none}#conditions{text-align:right;max-width:43%}#saveMsg{color:#286650;font-size:13px}.choice{margin:3px}#when{margin-top:12px;display:block}#fromChoices{overflow-wrap:anywhere}
+@media(max-width:830px){.grid{grid-template-columns:minmax(0,1fr)}.grid>div,.hero>div,form{min-width:0}#search{width:100%}#search{order:3;flex-basis:100%;max-width:none}.hero{padding:20px;min-height:300px}.card{padding:15px}#days{display:flex;overflow:auto}#days button{flex:1;min-width:61px}#summary{font-size:15px}#temp,#weatherIcon{font-size:36px}#now{font-size:13px}}
+@media(max-width:530px){.hero{display:block;padding-top:70px}#conditions{max-width:100%;text-align:left;display:flex;align-items:center;gap:8px;margin-top:20px}#now{margin:0}nav{gap:4px}nav button{padding:8px}.brand{font-size:19px}#weatherIcon{font-size:27px}#temp{font-size:31px}h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.icon{animation:none}#plane{display:none}}
+</style></head><body>
+<header><div class=brand><svg width=36 height=36 viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#254edf"/><path d="M5 22h8l4-12 6 21 4-13 3 4h5" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>PULSE</div>
+<form id=search><input id=query required aria-label="Where would you like to go?" maxlength=120 placeholder="I want to visit New York. Is the weather good?"><button class=primary>Explore →</button></form>
+<nav><button id=preferences>Preferences</button><button id=saved>Saved</button></nav></header>
+<main><div id=places></div><div id=alert role=status></div><div id=choices></div>
+<div class=hero><img hidden alt="" id=photo><div class=shade></div><a id=credit hidden target=_blank rel=noreferrer></a>
+<div><div id=region class=caps></div><h1 id=city>New York</h1><p id=summary aria-live=polite>Checking the forecast…</p></div>
+<div id=conditions><div><span id=weatherIcon class=icon></span> <span id=temp></span></div><p id=now></p></div></div>
+<div class=grid><div><section class=card>
+<div class=row><h2>Find your outdoor window</h2><button class=compact id=unit>°C / °F</button></div>
+<p class="muted mt" id=dates>Destination local time</p><div id=days></div>
+<div id=best class=pick><div class=caps id=pickLabel>Three-hour outlook</div><h3 id=range>Loading…</h3><p id=advice></p></div>
+<div id=hours></div><small id=hourNote></small>
+<div class="row mt"><small id=when></small><button id=refresh class=link>Refresh forecast ↻</button></div>
+</section>
+<section class="card mt"><div class=row><h2>Trip checklist</h2><button id=bookmark class=compact>☆ Save city</button></div><p id=pack class=mt></p><span id=saveMsg role=status></span></section></div>
+<div><section class=card><h2>Plan the journey</h2><form id=route><input id=from required placeholder="Starting city" aria-label="Starting city" maxlength=80><button class=primary>Preview →</button></form><div id=fromChoices></div>
+<div id=flight hidden><div class=row><span id=routeStart></span><span id=routeEnd></span></div>
+<svg viewBox="0 0 320 93"><path id=arc d="M16 72 Q160 -48 304 72" stroke="#9abaff" stroke-width="2" stroke-dasharray="5 6" fill="none"/><g fill="#fff"><circle r="5" cx="16" cy="72"/><circle r="5" cx="304" cy="72"/><path id=plane d="M14 0L-9 9L-4 0L-9 -9Z" fill="#ffdf87"><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#arc"/></animateMotion></path></g></svg>
+<div class=row><strong id=distance></strong><small>Direct distance</small></div><small>Illustrative connection between city centers.</small></div>
+<a class="btn mt" target=_blank rel=noreferrer id=maps>Directions in Google Maps ↗</a><p class="muted mt">Actual routes depend on available transport. Long journeys may require separate flight planning.</p></section>
+<section id=nearby class="card mt"><div class=row><h2>Traveler voices</h2><span class=flag>Closed</span></div><p>No verified reports are available. Public posting, uploads and direct messages are disabled.</p><button id=copy>Copy a question for a friend</button><div id=copyMsg class=muted></div></section></div></div></main>
+<footer><details><summary>Data, privacy and limitations</summary><p>For personal, non-commercial use. Forecasts and place searches use <a href="https://open-meteo.com/" target=_blank rel=noreferrer>Open-Meteo</a> and GeoNames. Weather data under <a href="https://creativecommons.org/licenses/by/4.0/" target=_blank rel=noreferrer>CC BY 4.0</a>. This app sends place searches and coordinates to Open-Meteo. For selected cities, it requests photos and credits from Wikimedia. Photos are illustrative and do not show live conditions.</p><p>Suggestions rank three consecutive forecast hours between 08:00 and 20:00 using your temperature range, rain tolerance, wind and weather codes. They are planning aids. Check local alerts separately. Preferences and saved places stay in your browser. External sites have their own content policies.</p></details><p>Forecast by <a href="https://open-meteo.com/" target=_blank rel=noreferrer>Open-Meteo</a> · Place names by GeoNames · Photos via Wikimedia Commons</p></footer>
+<dialog id=modal><div class=row><h2 id=title></h2><button id=close>Close</button></div><div id=body></div></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),write=(id,s)=>$(id).textContent=s
+function add(root,tag,text,cls=''){const x=document.createElement(tag);x.textContent=text;x.className=cls;root.append(x);return x}
+const photos={
+'New York|US':'7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg',
+'Paris|FR':'4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_août_2014_(2).jpg',
+'Tokyo|JP':'b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg',
+'London|GB':'6/67/London_Skyline_(125508655).jpeg',
+'Rome|IT':'2/2b/Rom_(IT),_Kolosseum_--_2024_--_0610.jpg',
+'Mumbai|IN':'2/2b/Mumbai_Bandra-Worli_Sea_Link.jpg',
+'Kochi|IN':'8/8f/Kochi_Skyline.jpg',
+'Bangkok|TH':'7/7d/4Y1A1159_Bangkok_(33536795515).jpg'}
+
+let dest={name:'New York',country:'United States',country_code:'US',latitude:40.71427,longitude:-74.00597,timezone:'America/New_York'},origin=null,data=null,day=0,seq=0,searchSeq=0,routeSeq=0
+let pref={low:12,high:28,rain:35,F:false,places:[]}
+try{Object.assign(pref,JSON.parse(localStorage.getItem('pulse1')||'{}'))}catch{}
+function persist(){try{localStorage.setItem('pulse1',JSON.stringify(pref));return true}catch{write('saveMsg','Storage unavailable. Changes last for this session.');return false}}
+const loc=p=>p.latitude+','+p.longitude
+const label=p=>[p.name,p.admin1===p.name?'':p.admin1,p.country].filter(Boolean).join(', ')
+const unit=n=>n==null?'—':Math.round(pref.F?n*1.8+32:n)+'°'+(pref.F?'F':'C')
+const weather=n=>n==null?['','Unknown']:n===0?['☀️','Clear']:n<3?['🌤️','Partly cloudy']:n===3?['☁️','Overcast']:n<50?['🌫️','Fog']:n<60?['🌦️','Drizzle']:n<70?['🌧️','Rain']:n<80||n===85||n===86?['❄️','Snow']:n<90?['🌧️','Showers']:['⛈️','Thunderstorms']
+async function json(url){const r=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error('Service unavailable');return r.json()}
+async function picture(p,id){
+ const path=photos[p.name+'|'+p.country_code]
+ $('photo').hidden=$('credit').hidden=true
+ if(!path)return
+ const filename=path.split('/').pop()
+ const params=new URLSearchParams({action:'query',format:'json',origin:'*',titles:'File:'+filename,prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'1280',iiextmetadatafilter:'Artist|LicenseShortName|Attribution|LicenseUrl'})
+ try{
+ const res=await json('https://commons.wikimedia.org/w/api.php?'+params),info=Object.values(res.query.pages)[0].imageinfo[0],meta=info.extmetadata
+ if(seq!==id)return
+ const author=(meta.Artist?.value||'Wikimedia Commons').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()
+ const img=$('photo')
+ img.onload=()=>{if(seq===id){img.hidden=false;$('credit').hidden=false}}
+ img.onerror=()=>{if(seq===id)img.hidden=$('credit').hidden=true}
+ img.alt=p.name+' · destination photograph'
+ $('credit').href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(filename)
+ write('credit','Photo · '+author.slice(0,54)+' · '+(meta.LicenseShortName?.value||'Credits')+' ↗')
+ img.src=info.thumburl||info.url
+ }catch{}
+}
+function directions(){
+ const params=new URLSearchParams({api:'1',destination:loc(dest)})
+ if(origin)params.set('origin',loc(origin))
+ $('maps').href='https://www.google.com/maps/dir/?'+params
+ $('flight').hidden=!origin
+ if(!origin)return
+ const rad=Math.PI/180,a=origin,b=dest
+ const h=Math.sin((b.latitude-a.latitude)*rad/2)**2+Math.cos(a.latitude*rad)*Math.cos(b.latitude*rad)*Math.sin((b.longitude-a.longitude)*rad/2)**2
+ write('distance',Math.round(12742*Math.asin(Math.min(1,Math.sqrt(h)))).toLocaleString()+' km')
+ write('routeStart',a.name);write('routeEnd',b.name)
+}
+function localNow(){
+ const t=new Intl.DateTimeFormat('sv-SE',{timeZone:data.timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())
+ return t.replace(' ','T')
+}
+const dateName=(s,style='short')=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:style,month:'short',day:'numeric',timeZone:'UTC'})
+function windowFor(i){
+ const h=data.hourly,now=localNow(),arr=[]
+ h.time.forEach((t,k)=>{
+ if(!t.startsWith(data.daily.time[i]))return
+ const hour=+t.slice(11,13);if(hour<8||hour>19)return
+ const temp=h.temperature_2m[k],rain=h.precipitation_probability[k],wind=h.wind_speed_10m[k],code=h.weather_code[k]
+ if([temp,rain,wind,code].some(x=>x==null))return
+ const cost=Math.max(0,pref.low-temp,temp-pref.high)*4+Math.max(0,rain-pref.rain)+rain*.12+Math.max(0,wind-22)+ (code>=95?120:code>=51?15:0)
+ arr.push({t,hour,temp,rain,wind,code,cost})
+ })
+ let best=null
+ for(let j=0;j<=arr.length-3;j++){
+ const set=arr.slice(j,j+3);if(set[0].t<now||set[2].hour-set[0].hour!==2)continue
+ const score=set.reduce((n,v)=>n+v.cost,0)
+ if(!best||score<best.score)best={set,score}
+ }
+ return {arr,best}
+}
+const hr=n=>String(n).padStart(2,'0')+':00'
+function render(){
+ if(!data)return
+ const d=data.daily,c=data.current,[icon,condition]=weather(c.weather_code)
+ write('temp',unit(c.temperature_2m));write('weatherIcon',c.is_day===0&&c.weather_code===0?'🌙':icon)
+ write('now',condition+' · '+Math.round(c.wind_speed_10m)+' km/h wind')
+ write('dates',dateName(d.time[day],'long')+' · '+data.timezone.replaceAll('_',' ')+' · local time')
+ $('days').replaceChildren()
+ d.time.forEach((t,i)=>{
+ const b=add($('days'),'button','',day===i?'active':''),[ico,desc]=weather(d.weather_code[i])
+ add(b,'span',dateName(t).split(' ')[0]+' '+Number(t.slice(-2)));add(b,'span',ico,'icon')
+ add(b,'strong',unit(d.temperature_2m_max[i]));add(b,'small',unit(d.temperature_2m_min[i]));add(b,'span',(d.precipitation_probability_max[i]??'—')+'%','rain')
+ b.title=desc+' · high, low and peak precipitation chance';b.onclick=()=>{day=i;render()}
+ })
+ const {arr,best}=windowFor(day)
+ const showHour=o=>write('hourNote',hr(o.hour)+' · '+weather(o.code)[1]+' · '+unit(o.temp)+' · '+o.rain+'% precipitation · '+Math.round(o.wind)+' km/h wind')
+ $('hours').replaceChildren()
+ for(const o of arr){const b=add($('hours'),'button','',best?.set.includes(o)?'good':'');b.style.height=Math.max(9,100-o.cost)+'%';b.title=hr(o.hour)+' · relative comfort';b.ariaLabel=b.title;b.onclick=b.onmouseenter=()=>showHour(o)}
+ write('hourNote','Bars run from 08:00 to 19:00. Taller bars fit better. Select an hour for details.')
+ const good=best&&best.set.every(o=>o.temp>=pref.low&&o.temp<=pref.high&&o.rain<=pref.rain&&o.wind<=30&&o.code<51)
+ $('best').className='pick'+(good?'':' caution')
+ const chosen=dateName(d.time[day])
+ write('pickLabel',!best?'No remaining three-hour window':good?'Matches your preferences':'Closest match · conditions vary')
+ write('range',best?hr(best.set[0].hour)+' – '+hr(best.set[2].hour+1):'Try another day')
+ write('advice',best?unit(Math.min(...best.set.map(o=>o.temp)))+' to '+unit(Math.max(...best.set.map(o=>o.temp)))+' · up to '+Math.max(...best.set.map(o=>o.rain))+'% precipitation · '+Math.round(Math.max(...best.set.map(o=>o.wind)))+' km/h peak wind.':'No complete future block between 08:00 and 20:00.')
+ write('summary',chosen+' · '+(!best?'Choose another day for outdoor plans.':good?'A good window for a walk starts at '+hr(best.set[0].hour)+'.':'Plan an indoor alternative. Your closest match starts at '+hr(best.set[0].hour)+'.'))
+ const packing=[]
+ if(d.temperature_2m_min[day]<10)packing.push('Warm layers')
+ if(d.temperature_2m_max[day]>25)packing.push('Water and a sun hat')
+ if(d.precipitation_probability_max[day]>=30)packing.push('Rain protection')
+ if(d.weather_code[day]>=95)packing.push('Check local storm alerts before leaving')
+ packing.push('Comfortable shoes','Offline map')
+ write('pack',packing.join(' · '));write('when','Weather model time '+c.time.replace('T',' '))
+}
+async function openCity(p){
+ dest=p;const id=++seq;data=null;day=0
+ write('copyMsg','');write('city',p.name);write('region',[p.admin1,p.country].filter(Boolean).join(' · '));directions();picture(p,id)
+ for(const x of ['temp','now','weatherIcon','days','dates','hours','advice','hourNote','when','saveMsg','alert','pickLabel'])write(x,'')
+ write('summary','Checking the forecast…');write('range','Loading…');write('pack','Waiting for forecast data.')
+ write('bookmark',pref.places.some(x=>loc(x)===loc(p))?'★ Saved':'☆ Save city')
+ const params=new URLSearchParams({latitude:p.latitude,longitude:p.longitude,current:'temperature_2m,weather_code,wind_speed_10m,is_day',hourly:'temperature_2m,precipitation_probability,wind_speed_10m,weather_code',daily:'temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code',timezone:'auto',forecast_days:7})
+ try{
+ const result=await json('https://api.open-meteo.com/v1/forecast?'+params)
+ if(id!==seq)return
+ data=result
+ if(!windowFor(0).best)day=1
+ render()
+ }catch{if(seq!==id)return;data=null;write('summary','Forecast unavailable. Check your connection and refresh.');write('range','No forecast');write('pack','No weather-based suggestions available.')}
+}
+function extract(text){
+ let v=text.trim().replace(/^(?:.*?\b(?:visit|visiting|go to|going to|fly to|travel to|weather in|weather for|climate in|climate of)\s+)/i,'').split(/[?!.,;]|\s+(?:today|tomorrow|this week|next week|is it|weather|climate)\b/i)[0].trim()
+ if(/^(new\s*york( city)?|nyc)$/i.test(v))v='New York'
+ return v
+}
+async function lookup(raw,from){
+ let q=extract(raw);if(q.toLowerCase()==='kochi')q='Kochi';const key=from?++routeSeq:++searchSeq,box=$(from?'fromChoices':'choices')
+ box.replaceChildren()
+ if(q.length<2||q.length>70){box.textContent='Enter a city name.';return}
+ box.textContent='Finding '+q+'…'
+ try{
+ const res=await json('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:q,count:5,language:'en',format:'json'}))
+ if(key!==(from?routeSeq:searchSeq))return
+ const found=res.results||[];box.replaceChildren()
+ if(!found.length){box.textContent='No city found. Try another spelling.';return}
+ function choose(p){box.replaceChildren();if(from){origin=p;write('copyMsg','');$('from').value=p.name;directions()}else openCity(p)}
+ if(q==='Kochi')found.sort((a,b)=>Number(b.country_code==='IN')-Number(a.country_code==='IN'));choose(found[0])
+ if(found.length>1){
+ add(box,'small','Other matches ')
+ for(const p of found.slice(1,4))add(box,'button',label(p),'choice compact').onclick=()=>choose(p)
+ }
+ }catch{box.textContent='City lookup unavailable. Please try again.'}
+}
+$('search').onsubmit=e=>{e.preventDefault();lookup($('query').value,false)}
+$('route').onsubmit=e=>{e.preventDefault();lookup($('from').value,true)}
+$('from').oninput=()=>{routeSeq++;origin=null;directions();$('fromChoices').replaceChildren()}
+for(const k in photos){const name=k.split('|')[0];add($('places'),'button',name).onclick=()=>{$('query').value=name;lookup(name,false)}}
+$('refresh').onclick=()=>openCity(dest)
+$('unit').onclick=()=>{pref.F=!pref.F;persist();render()}
+$('close').onclick=()=>$('modal').close()
+function modal(s){write('title',s);$('body').replaceChildren();$('modal').showModal();return $('body')}
+$('preferences').onclick=()=>{
+ const b=modal('Outdoor preferences')
+ for(const [k,t,vals] of [['low','Minimum temperature',[0,5,10,12,15,18,20,25]],['high','Maximum temperature',[15,20,25,28,30,32,35,40]],['rain','Precipitation tolerance',[0,10,20,35,50,70,100]]]){
+ const l=add(b,'label',t);l.htmlFor=k;const x=add(b,'select');x.id=k;for(const n of vals)x.add(new Option(k==='rain'?n+'%':unit(n),n,false,n===pref[k]))
+ }
+ const err=add(b,'p')
+ add(b,'button','Update suggestions','primary').onclick=()=>{if(+$('low').value>=+$('high').value){err.textContent='Maximum must exceed minimum.';return}
+ for(const k of ['low','high','rain'])pref[k]=+$(k).value
+ persist();$('modal').close();render()}
+}
+$('bookmark').onclick=()=>{
+ const i=pref.places.findIndex(x=>loc(x)===loc(dest))
+ if(i>=0)pref.places.splice(i,1);else pref.places.push(dest)
+ write('bookmark',i>=0?'☆ Save city':'★ Saved');write('saveMsg',i>=0?'City removed.':'City added to Saved.');persist()
+}
+$('saved').onclick=()=>{
+ const b=modal('Saved cities')
+ if(!pref.places.length)add(b,'p','Save a destination using the star beside Trip checklist.')
+ for(const x of pref.places)add(b,'button',label(x),'mt').onclick=()=>{searchSeq++;$('choices').replaceChildren();$('modal').close();openCity(x)}
+}
+$('copy').onclick=async()=>{
+ const s='Are you in '+dest.name+' '+(data?'around '+dateName(data.daily.time[day]):'this week')+'? What are the weather and crowds like where you are? Please only share what you’ve seen yourself.'
+ try{await navigator.clipboard.writeText(s);write('copyMsg','Question copied. No message has been sent.')}catch{write('copyMsg',s)}
+}
+openCity(dest)
+</script></html>
